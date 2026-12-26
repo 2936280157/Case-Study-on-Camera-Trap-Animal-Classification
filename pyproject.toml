@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "camera-trap-robustness"
+version = "0.1.0"
+description = "Robustness evaluation of transfer-learning models under distribution shift on iWildCam"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Camera-trap robustness project team" },
+]
+dependencies = [
+  "torch>=2.2",
+  "torchvision>=0.17",
+  "numpy>=1.24",
+  "pandas>=1.5",
+  "Pillow>=9.5",
+  "matplotlib>=3.7",
+  "scikit-learn>=1.3",
+  "PyYAML>=6.0",
+  "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.5",
+]
+data = [
+  "wilds>=2.0",
+]
+
+[project.scripts]
+camtrapro-prepare-data = "camtrapro.prepare_data:main"
+camtrapro-train = "camtrapro.train:main"
+camtrapro-evaluate = "camtrapro.evaluate:main"
+camtrapro-benchmark = "camtrapro.benchmark:main"
+camtrapro-explain = "camtrapro.explain:main"
+camtrapro-error-gallery = "camtrapro.error_gallery:main"
+camtrapro-compare = "camtrapro.compare:main"
+camtrapro-synthetic = "camtrapro.synthetic:main"
+
+[tool.setuptools.packages.find]
+include = ["camtrapro*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

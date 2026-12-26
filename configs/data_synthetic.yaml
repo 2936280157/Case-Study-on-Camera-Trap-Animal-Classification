@@ -1,0 +1,25 @@
+# Toy 4-class camera-trap-like dataset used only for end-to-end smoke tests.
+# Generate images first:
+#   python -m camtrapro.synthetic --root data/synthetic/raw
+seed: 42
+
+source:
+  format: directory
+  image_root: data/synthetic/raw
+  split_dirs:
+    train: train
+    id_test: id_test
+    ood_test: ood_test
+
+sampling:
+  max_train_per_class: 16
+  max_id_test_per_class: 0
+  max_ood_test_per_class: 0
+  val_fraction: 0.25
+  drop_classes_without_train: true
+  drop_missing_files: true
+  ignore_labels: []
+
+output:
+  manifest: data/synthetic/processed/manifest.json
+  stats: data/synthetic/processed/manifest_stats.json

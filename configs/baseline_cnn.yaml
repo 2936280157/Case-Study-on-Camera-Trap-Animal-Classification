@@ -1,0 +1,6 @@
+extends: base.yaml
+
+run_name: baseline_cnn
+model:
+  name: baseline_cnn
+  pretrained: false

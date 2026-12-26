@@ -1,0 +1,43 @@
+# Builds deterministic stratified manifests for the iWildCam/WILDS release.
+#
+# Layout expected after downloading WILDS iWildCam with root_dir="data/raw":
+#   data/raw/iwildcam_v2.0/metadata.csv    (split, location, y, filename, ...)
+#   data/raw/iwildcam_v2.0/categories.csv  (y, name)
+#   data/raw/iwildcam_v2.0/train/<filename> (all image files)
+# WILDS stores every image under the "train" image folder; the split is
+# selected from metadata.csv, not from per-split image directories.
+#
+# In the official WILDS split, `id_test` is the in-distribution (ID) test set
+# and `test` is the out-of-distribution (OOD) test set. A separate validation
+# subset is stratified out of the official train split for model selection.
+seed: 42
+
+source:
+  format: metadata
+  metadata_csv: data/raw/iwildcam_v2.0/metadata.csv
+  categories_csv: data/raw/iwildcam_v2.0/categories.csv
+  image_root: data/raw/iwildcam_v2.0/train
+  split_map:
+    train: [train]
+    id_test: [id_test]
+    ood_test: [test]
+  # Optional explicit column names. Empty means auto-detect the standard
+  # WILDS names (filename, y, split, location).
+  columns: {}
+
+sampling:
+  # 50 images per class is the few-shot training budget used in the study.
+  # 0 means "keep all samples" for that split.
+  max_train_per_class: 50
+  # Keep official ID/OOD evaluation splits intact.
+  max_id_test_per_class: 0
+  max_ood_test_per_class: 0
+  # Stratified hold-out from the sampled training split for model selection.
+  val_fraction: 0.1
+  drop_classes_without_train: false
+  drop_missing_files: true
+  ignore_labels: []
+
+output:
+  manifest: data/processed/manifest.json
+  stats: data/processed/manifest_stats.json

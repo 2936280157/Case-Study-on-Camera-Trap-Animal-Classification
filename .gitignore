@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Datasets and generated manifests (do not commit iWildCam images)
+data/*
+!data/README.md
+
+# Experiment outputs and checkpoints
+outputs/
+checkpoints/*.pt
+checkpoints/*.pth
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

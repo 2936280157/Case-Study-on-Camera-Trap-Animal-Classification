@@ -1,0 +1,2 @@
+# Optional helper for downloading the iWildCam/WILDS benchmark.
+wilds>=2.0

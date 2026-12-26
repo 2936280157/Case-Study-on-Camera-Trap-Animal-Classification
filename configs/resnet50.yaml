@@ -1,0 +1,6 @@
+extends: base.yaml
+
+run_name: resnet50
+model:
+  name: resnet50
+  pretrained: true

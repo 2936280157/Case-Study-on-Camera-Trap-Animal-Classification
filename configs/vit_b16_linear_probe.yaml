@@ -1,0 +1,7 @@
+extends: vit_b16.yaml
+
+# Same data and optimisation settings as the full fine-tuning run; only the
+# frozen/trainable parameter set changes.
+run_name: vit_b16_linear_probe
+train:
+  mode: linear

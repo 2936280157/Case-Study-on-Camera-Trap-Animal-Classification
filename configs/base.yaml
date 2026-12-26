@@ -1,0 +1,84 @@
+# Shared, controlled protocol for all architectures.
+# Model-specific YAML files inherit these values through `extends`.
+project: camera-trap-robustness
+seed: 42
+device: auto
+run_name: null
+
+paths:
+  output_root: outputs
+
+data:
+  # Created by `python -m camtrapro.prepare_data`.
+  manifest: data/processed/manifest.json
+  # If null, the image root recorded in the manifest is used.
+  image_root: null
+  image_size: 224
+  num_workers: 4
+  train_split: train
+  val_split: val
+  id_test_split: id_test
+  ood_test_split: ood_test
+  augmentation:
+    random_resized_crop_scale: [0.8, 1.0]
+    random_resized_crop_ratio: [0.9, 1.1]
+    horizontal_flip_prob: 0.5
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.05
+  normalize:
+    # ImageNet statistics, used for every model so that the input pipeline is
+    # identical across architectures.
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+train:
+  # These values intentionally live only in base.yaml. Model configs must not
+  # override them, which keeps the comparison controlled.
+  epochs: 10
+  batch_size: 32
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  label_smoothing: 0.1
+  scheduler: cosine
+  warmup_epochs: 1
+  amp: true
+  # full = end-to-end fine-tuning; linear = frozen backbone, train head only.
+  mode: full
+  grad_clip_norm: 1.0
+  # Choice: accuracy | macro_f1
+  monitor: macro_f1
+  save_last: true
+  log_interval: 20
+
+eval:
+  batch_size: 64
+  amp: true
+  splits: [id_test, ood_test]
+  save_predictions: true
+  confusion_matrix: true
+  top_confusions: 20
+
+benchmark:
+  batch_sizes: [1, 32]
+  report_batch_size: 32
+  warmup_iters: 10
+  timed_iters: 50
+  amp: true
+
+explain:
+  num_samples: 12
+  # Choice: errors | correct | random
+  selection: errors
+  alpha: 0.45
+  colormap: jet
+
+compare:
+  runs: [baseline_cnn, resnet50, vit_b16]
+  benchmark_file: outputs/benchmark/efficiency.json
+
+logging:
+  level: INFO
