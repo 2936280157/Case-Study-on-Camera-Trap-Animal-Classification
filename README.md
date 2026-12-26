@@ -46,9 +46,9 @@ architecture, pre-training flag, and run directory.
 ## Results at a glance
 
 The main experiments are complete. The table below is generated from the real
-evaluation outputs; the complete English report is available as
-[final_report.pdf](report/final_report.pdf), with the Chinese submission copy at
-[计算机视觉期末项目报告_夏雨桐_1230026724_张涵晞_1230026737_刘子馨_1230019925.pdf](report/计算机视觉期末项目报告_夏雨桐_1230026724_张涵晞_1230026737_刘子馨_1230019925.pdf).
+evaluation outputs. The final report is submitted separately and is intentionally
+not tracked in this repository; result figures and the source comparison table
+remain under [`report/`](report/).
 
 | Model | Params (M) | ID Acc | OOD Acc | ID Macro-F1 | OOD Macro-F1 | Acc Gap (pp) | F1 Gap (pp) | FPS (batch 32) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -89,7 +89,7 @@ evidence under shift.
 ├── configs/               # base protocol, data configs, three model configs
 ├── data/                  # dataset instructions; data files are git-ignored
 ├── checkpoints/           # checkpoint instructions; weights are git-ignored
-├── report/                # generated final report, figures, and report builder
+├── report/                # result figures, comparison table, and report builder
 ├── tests/                 # pytest unit tests
 ├── requirements.txt
 ├── requirements-dev.txt

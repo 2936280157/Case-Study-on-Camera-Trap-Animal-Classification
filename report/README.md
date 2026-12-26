@@ -1,25 +1,19 @@
-# Final report assets
+# Result assets
 
-The report is generated directly from the real outputs under `outputs/`.
+The final report is submitted separately and is intentionally not part of the
+repository. This folder holds the report-ready result assets that are produced
+from the real experiments.
 
 | File | Purpose |
 | --- | --- |
-| `final_report.docx` | Editable English report (single-column academic layout) |
-| `final_report.pdf` | Generated PDF of the report |
-| `计算机视觉期末项目报告_夏雨桐_1230026724_张涵晞_1230026737_刘子馨_1230019925.pdf` | Submission copy with the required Chinese filename and all member names/IDs |
-| `comparison.csv` | Copy of the real comparison table used in the report |
+| `comparison.csv` | Real comparison table used in the report |
 | `figures/` | Actual generated figures, including the full 182-class confusion matrices |
 | `build_report.py` | Reproducible report builder; re-run it after new experiments |
+| `旧报告替换清单_中文.md` | Local checklist for correcting the group's old report draft |
 
-Rebuild the report:
-
-```bash
-python report/build_report.py
-```
-
-Then export `final_report.docx` as PDF using Microsoft Word or the
-`office_convert` tool used by the project workflow. Save the exported file as
-`report/final_report.pdf` and refresh the Chinese-named submission copy.
+The generated `final_report.docx` and the PDF copies are deliberately ignored by
+Git and are kept locally. They were removed from the published repository at the
+team's request because the group's final report is submitted separately.
 
 All quantitative values in the report come from:
 

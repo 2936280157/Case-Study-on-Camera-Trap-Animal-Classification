@@ -19,6 +19,14 @@ checkpoints/*.pt
 checkpoints/*.pth
 *.log
 
+# The final report is submitted separately; generated report copies are local.
+report/final_report.docx
+report/final_report.pdf
+report/计算机视觉期末项目报告_*.pdf
+report/CORRECTIONS_FOR_EXISTING_REPORT.md
+report/旧报告替换清单_中文.md
+report_local_backup/
+
 # Editor / OS
 .vscode/
 .idea/
