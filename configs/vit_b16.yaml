@@ -4,3 +4,5 @@ run_name: vit_b16
 model:
   name: vit_b16
   pretrained: true
+  # Pin the weight variant for reproducibility.
+  weights: IMAGENET1K_V1

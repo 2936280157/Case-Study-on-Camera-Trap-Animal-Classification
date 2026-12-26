@@ -4,3 +4,6 @@ run_name: resnet50
 model:
   name: resnet50
   pretrained: true
+  # Pin the weight variant for reproducibility. V1 is also the variant cached
+  # on the project workstation, which makes offline runs possible.
+  weights: IMAGENET1K_V1

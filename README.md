@@ -28,7 +28,7 @@ matrices, Grad-CAM, error galleries, and an efficiency benchmark.
 | ID test | Official `id_test` split (unchanged) |
 | OOD test | Official `test` split (unchanged) |
 | Baseline | Small CNN trained from scratch |
-| ConvNet | ResNet50, ImageNet `IMAGENET1K_V2` pre-training |
+| ConvNet | ResNet50, ImageNet `IMAGENET1K_V1` pre-training |
 | Transformer | ViT-B/16, ImageNet `IMAGENET1K_V1` pre-training |
 | Main metrics | Accuracy, balanced accuracy, macro-F1, ID-minus-OOD generalization gap |
 | Robustness analyses | Confusion matrices, top confusions, Grad-CAM, OOD error gallery |
@@ -40,6 +40,29 @@ three main runs inherit identical epochs, optimizer, learning rate, batch size,
 augmentation, seed, and label-space settings from
 [`configs/base.yaml`](configs/base.yaml). Model-specific files only select the
 architecture, pre-training flag, and run directory.
+
+---
+
+## Results at a glance
+
+The main experiments are complete. The table below is generated from the real
+evaluation outputs; the complete English report is available as
+[final_report.pdf](report/final_report.pdf), with the Chinese submission copy at
+[计算机视觉期末项目报告_夏雨桐_1230026724_张涵晞_1230026737_刘子馨_1230019925.pdf](report/计算机视觉期末项目报告_夏雨桐_1230026724_张涵晞_1230026737_刘子馨_1230019925.pdf).
+
+| Model | Params (M) | ID Acc | OOD Acc | ID Macro-F1 | OOD Macro-F1 | Acc Gap (pp) | F1 Gap (pp) | FPS (batch 32) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline CNN | 1.21 | 6.65% | 1.77% | 0.0241 | 0.0086 | +4.88 | +1.56 | 2910 |
+| ResNet50 | 23.88 | 45.50% | 47.16% | 0.1567 | 0.0898 | -1.66 | +6.69 | 1457 |
+| ViT-B/16 | 85.94 | 48.36% | 52.25% | 0.1622 | 0.0977 | -3.89 | +6.45 | 526 |
+
+ViT-B/16 is the strongest model on accuracy and macro-F1, while ResNet50 is a
+much cheaper model with close accuracy. OOD accuracy is higher than ID accuracy
+for the pre-trained models, but macro-F1 and balanced accuracy drop. This is
+explained by class composition: the empty class is 33.0% of OOD versus 24.6% of
+ID, and the pre-trained models recognise it more reliably on OOD. Accuracy alone
+therefore overstates robustness; the class-balanced metrics are the relevant
+evidence under shift.
 
 ---
 
@@ -66,6 +89,7 @@ architecture, pre-training flag, and run directory.
 ├── configs/               # base protocol, data configs, three model configs
 ├── data/                  # dataset instructions; data files are git-ignored
 ├── checkpoints/           # checkpoint instructions; weights are git-ignored
+├── report/                # generated final report, figures, and report builder
 ├── tests/                 # pytest unit tests
 ├── requirements.txt
 ├── requirements-dev.txt
@@ -96,8 +120,8 @@ error analysis add `explain/` and `errors/`.
 
 ### Software / environment
 
-- Python **3.10–3.12**
-- PyTorch **≥ 2.2** and torchvision **≥ 0.17** (tested with Python 3.12,
+- Python **3.10–3.13**
+- PyTorch **≥ 2.2** and torchvision **≥ 0.17** (tested with Python 3.13.9,
   PyTorch 2.10.0+cu128, torchvision 0.25.0)
 - NumPy, pandas, Pillow, matplotlib, scikit-learn, PyYAML, tqdm
 - Optional: `wilds` for downloading the benchmark
@@ -205,8 +229,8 @@ few-shot training pool makes model selection match the training regime.
 
 | Model | torchvision entry point | Pre-training |
 | --- | --- | --- |
-| ResNet50 | `ResNet50_Weights.DEFAULT` | ImageNet-1K `IMAGENET1K_V2` |
-| ViT-B/16 | `ViT_B_16_Weights.DEFAULT` | ImageNet-1K `IMAGENET1K_V1` |
+| ResNet50 | `ResNet50_Weights.IMAGENET1K_V1` | ImageNet-1K `IMAGENET1K_V1` |
+| ViT-B/16 | `ViT_B_16_Weights.IMAGENET1K_V1` | ImageNet-1K `IMAGENET1K_V1` |
 | Baseline CNN | — | Trained from scratch |
 
 torchvision downloads and caches these weights automatically when the config has

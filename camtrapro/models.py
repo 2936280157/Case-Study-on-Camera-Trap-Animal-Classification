@@ -70,8 +70,26 @@ class BaselineCNN(nn.Module):
         return self.classifier(features)
 
 
-def _build_resnet50(num_classes: int, pretrained: bool, dropout: float) -> nn.Module:
-    weights = tv_models.ResNet50_Weights.DEFAULT if pretrained else None
+def _resolve_weights(weights_enum: Any, requested: Any) -> Any:
+    """Resolve a named torchvision weight variant, defaulting to DEFAULT."""
+    if requested is None or str(requested).strip() in {"", "DEFAULT", "default"}:
+        return weights_enum.DEFAULT
+    name = str(requested).strip()
+    if not hasattr(weights_enum, name):
+        options = sorted(
+            value for value in dir(weights_enum) if value.isupper() and not value.startswith("_")
+        )
+        raise ValueError(f"Unknown torchvision weight variant {name!r}. Available: {options}")
+    return getattr(weights_enum, name)
+
+
+def _build_resnet50(
+    num_classes: int,
+    pretrained: bool,
+    dropout: float,
+    weights_name: Any = None,
+) -> nn.Module:
+    weights = _resolve_weights(tv_models.ResNet50_Weights, weights_name) if pretrained else None
     model = tv_models.resnet50(weights=weights)
     model.fc = nn.Sequential(
         nn.Dropout(p=dropout),
@@ -85,13 +103,14 @@ def _build_vit_b16(
     pretrained: bool,
     dropout: float,
     image_size: int,
+    weights_name: Any = None,
 ) -> nn.Module:
     if pretrained and image_size != 224:
         raise ValueError(
             "ImageNet-pretrained ViT-B/16 expects 224x224 inputs because its "
             f"positional embeddings are fixed; got image_size={image_size}."
         )
-    weights = tv_models.ViT_B_16_Weights.DEFAULT if pretrained else None
+    weights = _resolve_weights(tv_models.ViT_B_16_Weights, weights_name) if pretrained else None
     kwargs: dict[str, Any] = {}
     # torchvision's ViT builder accepts image_size as a keyword. Non-224 sizes
     # are useful for small smoke tests when pre-training is disabled.
@@ -124,15 +143,16 @@ def build_model(
 
     pretrained = bool(model_config.get("pretrained", False))
     dropout = float(model_config.get("dropout", 0.2))
+    weights_name = model_config.get("weights")
     if not 0.0 <= dropout < 1.0:
         raise ValueError(f"dropout must be in [0, 1), got {dropout}")
 
     if name == "baseline_cnn":
         model = BaselineCNN(num_classes=num_classes, dropout=dropout)
     elif name == "resnet50":
-        model = _build_resnet50(num_classes, pretrained, dropout)
+        model = _build_resnet50(num_classes, pretrained, dropout, weights_name)
     else:
-        model = _build_vit_b16(num_classes, pretrained, dropout, image_size)
+        model = _build_vit_b16(num_classes, pretrained, dropout, image_size, weights_name)
 
     LOGGER.info(
         "Built %s (num_classes=%d, pretrained=%s, trainable params=%.2fM)",
