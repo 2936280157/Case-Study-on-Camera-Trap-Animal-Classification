@@ -240,22 +240,24 @@ initialisation.
 
 ### Project-trained checkpoints
 
-The final iWildCam checkpoints are produced by the training commands in the next
-section. They are not committed to ordinary Git because they are large
-(approximately 4.7 MB, 94 MB, and 343 MB). Upload them as GitHub Releases assets
-and record the links here and in the report. The expected local files are:
+The final iWildCam checkpoints are available from the
+[v1.0.0 release](https://github.com/2936280157/Case-Study-on-Camera-Trap-Animal-Classification/releases/tag/v1.0.0).
+Download them into `checkpoints/` before running evaluation.
 
 | Run | Checkpoint |
 | --- | --- |
-| Baseline CNN | `checkpoints/baseline_cnn_best.pt` |
-| ResNet50 | `checkpoints/resnet50_best.pt` |
-| ViT-B/16 | `checkpoints/vit_b16_best.pt` |
-| ResNet50 linear probe | `checkpoints/resnet50_linear_probe_best.pt` |
-| ViT-B/16 linear probe | `checkpoints/vit_b16_linear_probe_best.pt` |
+| Baseline CNN | [baseline_cnn_best.pt](https://github.com/2936280157/Case-Study-on-Camera-Trap-Animal-Classification/releases/download/v1.0.0/baseline_cnn_best.pt) |
+| ResNet50 | [resnet50_best.pt](https://github.com/2936280157/Case-Study-on-Camera-Trap-Animal-Classification/releases/download/v1.0.0/resnet50_best.pt) |
+| ViT-B/16 | [vit_b16_best.pt](https://github.com/2936280157/Case-Study-on-Camera-Trap-Animal-Classification/releases/download/v1.0.0/vit_b16_best.pt) |
 
-See [`checkpoints/README.md`](checkpoints/README.md) for upload and Git LFS
-instructions. A checkpoint stores weights, class names, the resolved config, and
-validation metrics; it is sufficient for evaluation and Grad-CAM.
+The ViT checkpoint is also available as five split parts plus
+`join_vit_b16_parts.cmd` in the same release. The full file is simpler for testing.
+
+The trained checkpoints are not committed to ordinary Git because they are large
+(approximately 4.7 MB, 94 MB, and 343 MB). They are stored as Release assets.
+
+See [`checkpoints/README.md`](checkpoints/README.md) for checkpoint contents and
+validation metrics.
 
 ---
 
