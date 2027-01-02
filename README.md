@@ -310,7 +310,7 @@ fine-tuning updates every parameter. The optimizer receives only parameters with
 | Input size | 224×224, ImageNet normalisation |
 | Train augmentation | Random resized crop, horizontal flip, colour jitter |
 | Epochs | 10 |
-| Batch size | 32 |
+| Batch size | 16 |
 | Optimizer | AdamW |
 | Learning rate | 1e-4 |
 | Weight decay | 1e-4 |
