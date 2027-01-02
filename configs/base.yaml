@@ -38,7 +38,7 @@ train:
   # These values intentionally live only in base.yaml. Model configs must not
   # override them, which keeps the comparison controlled.
   epochs: 10
-  batch_size: 32
+  batch_size: 16
   optimizer: adamw
   lr: 1.0e-4
   weight_decay: 1.0e-4
