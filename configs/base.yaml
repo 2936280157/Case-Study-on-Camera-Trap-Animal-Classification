@@ -55,7 +55,7 @@ train:
   log_interval: 20
 
 eval:
-  batch_size: 64
+  batch_size: 32
   amp: true
   splits: [id_test, ood_test]
   save_predictions: true
